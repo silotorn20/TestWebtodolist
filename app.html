@@ -1,0 +1,52 @@
+<style>
+  h1 {
+    font-size: 3.125rem;
+    color: var(--gray-900);
+    font-weight: 500;
+    line-height: 100%;
+    letter-spacing: -0.125rem;
+    margin: 0;
+  }
+
+  main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .form-group {
+    margin-top: 10%;
+    display: flex;
+  }
+
+  .form-control {
+    width: 100%;
+    padding: 1px;
+  }
+
+  button{
+    background-color: blue;
+    color: white;
+  }
+
+</style>
+
+<main class="main">
+  <div class="content">
+    <h1>To Do List</h1>
+
+    <div class="form-group">
+      <input [(ngModel)]="text" type="text" class="form-control" placeholder="Add ToDoList" />
+      <button (click)="addTodo()" type="button">Add</button>
+    </div>
+
+    <div class="form-group" *ngFor="let todolist of todolist">
+      <input type="checkbox" [checked]="todolist.status == 1" />
+      <span [ngClass]="{'text-decoration-line-through': todolist.status == 1}">
+        {{ todolist.text }}
+      </span>
+    </div>
+
+  </div>
+</main>
+
